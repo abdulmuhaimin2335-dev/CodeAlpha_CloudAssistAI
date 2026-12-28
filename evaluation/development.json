@@ -1,0 +1,148 @@
+{
+  "greeting": [
+    "Hey there folks!",
+    "Helo assistant",
+    "Morning, Foldwell"
+  ],
+  "thanks": [
+    "Many thanks, that clears things up",
+    "Appreciate it!",
+    "Thnks for sorting that out"
+  ],
+  "track_order": [
+    "Has the courier picked up my order yet?",
+    "How can I trace the backpack I purchased?",
+    "Lost my traking URL"
+  ],
+  "change_order": [
+    "Typo in my shipping details, can I fix them?",
+    "I want to amend the order before it ships",
+    "Can I update my delivery addrress?"
+  ],
+  "cancel_order": [
+    "I don’t want the order anymore, how can I cancel it?",
+    "How can I stop an accidental purchase?",
+    "Cancelation request"
+  ],
+  "missing_confirmation": [
+    "My order went through but there’s nothing in my inbox",
+    "I’m missing the order acknowledgement email",
+    "Never received a reciept for the backpack"
+  ],
+  "delivery_time": [
+    "How quickly would a tote reach me?",
+    "What’s the normal shipping duration?",
+    "Estimated delivry time to my office?"
+  ],
+  "shipping_cost": [
+    "Can you explain postage fees?",
+    "Is standard shipping included for free?",
+    "What are the shippng charges for one bag?"
+  ],
+  "shipping_regions": [
+    "Can my friend in Nepal get this shipped to her?",
+    "Does Foldwell deliver nationwide?",
+    "Do you ship internationaly?"
+  ],
+  "delayed_delivery": [
+    "My backpack is three days past its due date",
+    "I see no movement on the tracking page",
+    "What can I do about a deleyed order?"
+  ],
+  "missing_parcel": [
+    "My neighbour got the delivery instead of me",
+    "I see delivered on the app but the doorstep is empty",
+    "Tracking shows delivred, no bag anywhere"
+  ],
+  "return_eligibility": [
+    "How long is a purchase eligible for return?",
+    "Does wearing it disqualify me from sending it back?",
+    "What’s your retun deadline?"
+  ],
+  "start_return": [
+    "Please explain the steps for sending my purchase back",
+    "How to get the return started online?",
+    "I need a reutrn shipping label"
+  ],
+  "exchange": [
+    "Could I trade this one for a smaller bag?",
+    "Is a colour swap possible after delivery?",
+    "I’d like an exchang for another model"
+  ],
+  "refund_time": [
+    "The shop approved my refund, when is the credit due?",
+    "I still haven’t got my money back",
+    "How long before a refnd appears?"
+  ],
+  "damaged_item": [
+    "The backpack came with a broken handle",
+    "They sent the wrong bag, what now?",
+    "My new bag has a defekt"
+  ],
+  "payment_methods": [
+    "May I use Visa to pay?",
+    "Do you take cash when the parcel arrives?",
+    "What paymnt options are there?"
+  ],
+  "payment_failed": [
+    "Unable to pay as my transaction keeps failing",
+    "Checkout says my credit card was refused",
+    "My payment got declind again"
+  ],
+  "availability": [
+    "Any chance of the green tote coming back in stock?",
+    "Do you still carry this model?",
+    "Can you check stock availablity?"
+  ],
+  "business_hours": [
+    "Will your team be open Saturday afternoon?",
+    "What are the working hours for support staff?",
+    "What time does the shop openn?"
+  ],
+  "contact": [
+    "Do you have a customer care number to call?",
+    "Share your email please",
+    "How should I contct the company?"
+  ],
+  "human_help": [
+    "Transfer this conversation to a human agent",
+    "Can I file a complaint with your supervisor?",
+    "I want a live suport rep"
+  ],
+  "ambiguous": [
+    "My parcel",
+    "Can you check?",
+    "I need some help",
+    "What about the other one?",
+    "Hi, there's a problem",
+    "Is that allowed?",
+    "Shipping or a refund?",
+    "Change it or cancel it?",
+    "Which option do I choose?",
+    "The bag"
+  ],
+  "unrelated": [
+    "What is the temperature in Kolkata?",
+    "Help me start learning Python",
+    "Who is the president of France?",
+    "Do you like football?",
+    "Give me some recipes",
+    "How much does a car cost?",
+    "What time does the train arrive?",
+    "Can you write a story about luggage?",
+    "My laptop won't open",
+    "Do you know my name?"
+  ],
+  "unsupported": [
+    "Can I buy a gift card?",
+    "Please reset my password",
+    "Is there a student discount?",
+    "Can you tell me the price of a backpack?",
+    "How do I wash the straps?",
+    "Can I have my name printed on the bag?",
+    "I need an invoice for my taxes",
+    "Do you have a warranty policy?",
+    "Where is your nearest shop?",
+    "Do you repair bags?"
+  ]
+}

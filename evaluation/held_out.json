@@ -1,0 +1,207 @@
+{
+  "greeting": [
+    "Hiya, Foldwell!",
+    "Hello, good evening from Chennai",
+    "Hey bot, are you there?",
+    "Hii!",
+    "Good morning team"
+  ],
+  "thanks": [
+    "That really helped, thank you",
+    "Thanks, I’m all set now",
+    "Cheers for the information",
+    "Your answer was very useful",
+    "Thankyou so much!"
+  ],
+  "track_order": [
+    "Can I see where my suitcase is right now?",
+    "Is there a way to track the bag I sent as a gift?",
+    "I want a status update on yesterday’s purchase",
+    "How do I find my parcel’s tracking ID?",
+    "Where do I click for trackng information?"
+  ],
+  "change_order": [
+    "My building number is wrong on the order",
+    "I picked blue at checkout, can I change it to grey before it ships?",
+    "Could the recipient’s name be corrected on my order?",
+    "How do I modify an order I just placed?",
+    "Need to edit my adress before the courier leaves"
+  ],
+  "cancel_order": [
+    "How can I cancel just one of the two totes?",
+    "I don’t need the purchase, can you stop it going out?",
+    "What’s the cancellation policy after dispatch?",
+    "I bought the wrong colour so I’d prefer to cancel",
+    "Please cancle the duplicate booking"
+  ],
+  "missing_confirmation": [
+    "I placed an order an hour ago and got no email",
+    "There’s no sign of my order confirmation in spam",
+    "Paid yesterday and still waiting for a receipt",
+    "Could a lost confirmation be sent again?",
+    "My order confrimation never turned up"
+  ],
+  "delivery_time": [
+    "How long should I allow for the bag to get here?",
+    "What’s the average delivery speed for a new purchase?",
+    "About how many days from dispatch to my door?",
+    "If I order today, when is it likely to arrive?",
+    "What is the expected arival date for a parcel?"
+  ],
+  "shipping_cost": [
+    "Will postage be added to a ₹900 purchase?",
+    "How much is it to ship two backpacks together?",
+    "Do you waive the delivery fee above a certain amount?",
+    "What qualifies my basket for free freight?",
+    "Is there an extra delivery chrage for small orders?"
+  ],
+  "shipping_regions": [
+    "Is shipping to Singapore possible?",
+    "Do you serve customers abroad?",
+    "Can you deliver a bag to Kerala?",
+    "How do I know if you cover my PIN code?",
+    "Which areas do you ship to domesticaly?"
+  ],
+  "delayed_delivery": [
+    "My shipment was supposed to arrive last Friday and it’s still not here",
+    "The parcel has been in transit for two weeks now",
+    "Delivery is running behind schedule, what next?",
+    "The tracking page hasn’t changed since Monday",
+    "My order is way past the estmated date"
+  ],
+  "missing_parcel": [
+    "Delivered according to the courier but I can’t see it anywhere",
+    "Someone I don’t know signed for my package",
+    "The photo of my delivery isn’t my front gate",
+    "My order was marked as delivered while I was home but no one came",
+    "It shows delievered and the box is nowhere to be found"
+  ],
+  "return_eligibility": [
+    "I tried the bag outdoors, can I still return it?",
+    "Is a bag I received 18 days ago eligible to go back?",
+    "What conditions apply to returning a purchase?",
+    "What's the last day I can send this back?",
+    "Can I make a returm if it's unused?"
+  ],
+  "start_return": [
+    "Where should a return request be submitted?",
+    "What do I do first to send this purchase back?",
+    "Can you guide me through returning a tote?",
+    "How do I get the address for a return?",
+    "How to arrange a retrun for collection?"
+  ],
+  "exchange": [
+    "Is it possible to trade up to the larger version?",
+    "Can I swap a gift for a different design?",
+    "I’d like this bag in a smaller size instead",
+    "How would I exchange one colour for another?",
+    "Can you help with an exchnage on a delivered bag?"
+  ],
+  "refund_time": [
+    "After you approve it, how long until my refund clears?",
+    "How soon should the money be back in my bank?",
+    "A week has gone by since my refund was accepted and I’m still waiting",
+    "How can I check the status of my refund?",
+    "My refnud hasn't been credited yet"
+  ],
+  "damaged_item": [
+    "One of the buckles was broken when I opened the box",
+    "There is a tear in the fabric of my new backpack",
+    "The item that arrived is different from what I ordered",
+    "What do I do if my bag comes with a faulty zipper?",
+    "The handle arrived damged"
+  ],
+  "payment_methods": [
+    "Can I pay the delivery driver in cash?",
+    "Are both credit and debit accepted at checkout?",
+    "Will UPI work for a tote purchase?",
+    "Which currency will the price be charged in?",
+    "Can I see your list of paymnet methods?"
+  ],
+  "payment_failed": [
+    "My card was rejected twice when I tried to order",
+    "The checkout keeps giving a payment error",
+    "Why won't my UPI payment complete?",
+    "I can’t finish the transaction, it just fails",
+    "What should I do after a failed paymet?"
+  ],
+  "availability": [
+    "Is the canvas tote still in stock in navy?",
+    "When is the next restock for sold out bags?",
+    "Any backpacks left in the large size?",
+    "Can you tell me whether this model is available to buy?",
+    "How do I know when you have it in stcok again?"
+  ],
+  "business_hours": [
+    "Is the team working on a Saturday?",
+    "When is your support desk open during the week?",
+    "Can I contact staff at night or are you closed?",
+    "What are your timings on weekdays?",
+    "What time does support clsoe on Friday?"
+  ],
+  "contact": [
+    "What number can I ring for assistance?",
+    "How can I email the people at Foldwell?",
+    "Is there a customer service hotline?",
+    "What's the best way to get in touch with the store?",
+    "Could I get your contcat info please?"
+  ],
+  "human_help": [
+    "Can a real human take over this conversation?",
+    "I’d rather speak with customer care staff",
+    "Put me through to the person in charge",
+    "How do I escalate this to your supervisor?",
+    "Please find me a live agnet to chat with"
+  ],
+  "ambiguous": [
+    "I have an issue with that",
+    "Is it possible tomorrow?",
+    "My order details",
+    "Yes, the second one",
+    "Payment or delivery?",
+    "Hi I have a question about a tote",
+    "Can you sort this out for me?",
+    "Does that cost anything?",
+    "The address",
+    "It didn't work",
+    "I need someone to explain this",
+    "Should I return it or ask for an exchange?",
+    "Can I track and cancel at the same time?",
+    "How long and how much for shipping?",
+    "My bag hasn't been right"
+  ],
+  "unrelated": [
+    "How much is a flight to Delhi?",
+    "What is the opening time of the museum?",
+    "Can you translate this into Tamil?",
+    "Can I get the cricket results?",
+    "Write a poem about rain",
+    "How do I change my WiFi password?",
+    "Who invented the telephone?",
+    "How far is it to the moon?",
+    "Tell me about cloud computing",
+    "What should I make for dinner?",
+    "My phone screen is broken",
+    "Find the nearest petrol station",
+    "Can you track a train for me?",
+    "What day is it today?",
+    "Is there life on Mars?"
+  ],
+  "unsupported": [
+    "Do you offer wholesale rates for businesses?",
+    "Can you gift wrap my order?",
+    "What's the cleaning routine for a leather bag?",
+    "Can I use a coupon during checkout?",
+    "Does the tote fit a 16 inch laptop?",
+    "Is the backpack waterproof?",
+    "Please delete my customer account",
+    "Where can I read your privacy policy?",
+    "Is there an internship at Foldwell?",
+    "I need a GST bill for an office purchase",
+    "Can I reserve a bag before launch?",
+    "Do you sell spare parts for the zip?",
+    "Can you recommend a school bag?",
+    "Can I pay in monthly instalments?",
+    "Can I change my login email?"
+  ]
+}

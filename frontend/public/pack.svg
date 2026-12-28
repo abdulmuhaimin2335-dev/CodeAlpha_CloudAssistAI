@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500">
+ <ellipse cx="273" cy="451" rx="155" ry="13" fill="#122338" opacity=".12"/>
+ <g transform="rotate(-4 270 230)" stroke="#14233c" stroke-width="3" stroke-linejoin="round">
+  <path d="M223 109q4-116 88 0m37 18q94-51 62 256" fill="none" stroke-width="26"/>
+  <path d="M134 386V218Q134 78 265 76q152 0 149 152v152q0 49-71 49H183q-49-4-49-43Z" fill="#2d4059"/>
+  <path d="M127 383V210Q126 77 243 77q126 0 128 139v181q0 35-40 35H174q-47 0-47-49Z" fill="#627b95"/>
+  <path d="M231 79q120 2 120 142v177q0 28-24 33M142 220q0-127 97-127" fill="none" stroke-dasharray="6 6" stroke-width="2"/>
+  <path d="M125 378h246v25q0 29-33 29H176q-51 0-51-54Z" fill="#1c3351"/>
+  <path d="M151 367v-81q0-28 32-28h130q25 0 25 29v80q0 15-17 15H173q-22 0-22-15Z" fill="#486381"/>
+  <path d="M155 294h182" stroke-width="7"/><path d="M291 294h13v42h-13z" fill="#edbd6e"/>
+  <path d="M193 169h95v42h-95z" fill="#fff3d7"/>
+  <text x="240" y="196" font-family="Arial,sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#14233c" stroke="none">foldwell</text>
+ </g>
+</svg>

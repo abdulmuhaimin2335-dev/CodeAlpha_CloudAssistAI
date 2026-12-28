@@ -1,0 +1,25 @@
+{
+  "brand": "Foldwell",
+  "locale": "en-IN",
+  "country": "India",
+  "currency": "INR",
+  "standard_fee_inr": 79,
+  "free_from_inr": 1500,
+  "delivery_business_days": [
+    3,
+    7
+  ],
+  "unused_return_days": 14,
+  "refund_business_days": [
+    5,
+    7
+  ],
+  "payments": [
+    "cards",
+    "UPI"
+  ],
+  "support_days": "Monday–Friday",
+  "support_hours": "9 am–6 pm IST",
+  "email": "help@foldwell.example",
+  "fictional": true
+}

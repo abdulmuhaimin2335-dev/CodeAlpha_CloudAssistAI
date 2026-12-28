@@ -1,0 +1,586 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "CloudAssist AI | Independent Sydney demonstration | Prepared disables public ingress.",
+  "Parameters": {
+    "Mode": {
+      "Type": "String",
+      "Default": "Prepared",
+      "AllowedValues": [
+        "Prepared",
+        "Live"
+      ]
+    },
+    "SiteHost": {
+      "Type": "String",
+      "Default": "pending",
+      "AllowedPattern": "^(pending|d[a-z0-9]{8,30}\\.cloudfront\\.net)$",
+      "Description": "For Live paste SiteDomain from this stack, without https or slash."
+    },
+    "SiteBucket": {
+      "Type": "String",
+      "AllowedPattern": "^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$",
+      "Description": "Dedicated private S3 bucket in Sydney. Its policy will be managed by this stack."
+    },
+    "CodeKey": {
+      "Type": "String",
+      "AllowedPattern": "^private/[a-zA-Z0-9_-]+[.]zip$",
+      "Description": "Immutable Lambda ZIP key"
+    },
+    "CodeDigest": {
+      "Type": "String",
+      "AllowedPattern": "^[a-zA-Z0-9+/]{43}=$",
+      "Description": "Base64 SHA-256 of that ZIP"
+    }
+  },
+  "Rules": {
+    "LiveDomain": {
+      "RuleCondition": {
+        "Fn::Equals": [
+          {
+            "Ref": "Mode"
+          },
+          "Live"
+        ]
+      },
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Equals": [
+                  {
+                    "Ref": "SiteHost"
+                  },
+                  "pending"
+                ]
+              }
+            ]
+          },
+          "AssertDescription": "Live requires the assigned CloudFront hostname."
+        }
+      ]
+    }
+  },
+  "Conditions": {
+    "IsLive": {
+      "Fn::Equals": [
+        {
+          "Ref": "Mode"
+        },
+        "Live"
+      ]
+    }
+  },
+  "Resources": {
+    "Receipts": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": {
+          "Fn::Sub": "${AWS::StackName}-interactions"
+        },
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "responseId",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "responseId",
+            "KeyType": "HASH"
+          }
+        ],
+        "DeletionProtectionEnabled": true,
+        "OnDemandThroughput": {
+          "MaxReadRequestUnits": 2,
+          "MaxWriteRequestUnits": 5
+        },
+        "TimeToLiveSpecification": {
+          "AttributeName": "expiresAt",
+          "Enabled": true
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "Logs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-support"
+        },
+        "RetentionInDays": 3
+      }
+    },
+    "Execution": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "CloudAssistReceiptAndLogWrites",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Receipts",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Logs",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Support": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-support"
+        },
+        "Runtime": "python3.14",
+        "Handler": "backend.lambda_handler.handler",
+        "Architectures": [
+          "x86_64"
+        ],
+        "MemorySize": 256,
+        "Timeout": 10,
+        "EphemeralStorage": {
+          "Size": 512
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "Execution",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "S3Bucket": {
+            "Ref": "SiteBucket"
+          },
+          "S3Key": {
+            "Ref": "CodeKey"
+          }
+        },
+        "Environment": {
+          "Variables": {
+            "INTERACTIONS_TABLE": {
+              "Ref": "Receipts"
+            }
+          }
+        }
+      }
+    },
+    "Release": {
+      "Type": "AWS::Lambda::Version",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "Support"
+        },
+        "CodeSha256": {
+          "Ref": "CodeDigest"
+        },
+        "Description": "Foldwell support | 256 MB | 10 seconds"
+      },
+      "UpdateReplacePolicy": "Retain",
+      "DeletionPolicy": "Delete"
+    },
+    "Api": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-api"
+        },
+        "ProtocolType": "HTTP",
+        "CorsConfiguration": {
+          "Fn::If": [
+            "IsLive",
+            {
+              "AllowOrigins": [
+                {
+                  "Fn::Sub": "https://${SiteHost}"
+                }
+              ],
+              "AllowMethods": [
+                "GET",
+                "POST"
+              ],
+              "AllowHeaders": [
+                "content-type"
+              ],
+              "AllowCredentials": false,
+              "MaxAge": 300
+            },
+            {
+              "Ref": "AWS::NoValue"
+            }
+          ]
+        }
+      }
+    },
+    "Integration": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationMethod": "POST",
+        "IntegrationUri": {
+          "Ref": "Release"
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 15000
+      }
+    },
+    "HealthRoute": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "RouteKey": "GET /health",
+        "AuthorizationType": "NONE",
+        "Target": {
+          "Fn::Sub": "integrations/${Integration}"
+        }
+      }
+    },
+    "HealthGrant": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "Release"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "SourceArn": {
+          "Fn::Sub": "arn:aws:execute-api:ap-southeast-2:${AWS::AccountId}:${Api}/$default/GET/health"
+        }
+      }
+    },
+    "ChatRoute": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "RouteKey": "POST /chat",
+        "AuthorizationType": "NONE",
+        "Target": {
+          "Fn::Sub": "integrations/${Integration}"
+        }
+      }
+    },
+    "ChatGrant": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "Release"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "SourceArn": {
+          "Fn::Sub": "arn:aws:execute-api:ap-southeast-2:${AWS::AccountId}:${Api}/$default/POST/chat"
+        }
+      }
+    },
+    "FeedbackRoute": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "RouteKey": "POST /feedback",
+        "AuthorizationType": "NONE",
+        "Target": {
+          "Fn::Sub": "integrations/${Integration}"
+        }
+      }
+    },
+    "FeedbackGrant": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "Release"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "SourceArn": {
+          "Fn::Sub": "arn:aws:execute-api:ap-southeast-2:${AWS::AccountId}:${Api}/$default/POST/feedback"
+        }
+      }
+    },
+    "Snapshot": {
+      "Type": "AWS::ApiGatewayV2::Deployment",
+      "Properties": {
+        "ApiId": {
+          "Ref": "Api"
+        }
+      },
+      "Condition": "IsLive",
+      "DependsOn": [
+        "HealthRoute",
+        "HealthGrant",
+        "ChatRoute",
+        "ChatGrant",
+        "FeedbackRoute",
+        "FeedbackGrant"
+      ]
+    },
+    "Stage": {
+      "Type": "AWS::ApiGatewayV2::Stage",
+      "Properties": {
+        "StageName": "$default",
+        "ApiId": {
+          "Ref": "Api"
+        },
+        "DeploymentId": {
+          "Ref": "Snapshot"
+        },
+        "AutoDeploy": false,
+        "DefaultRouteSettings": {
+          "ThrottlingRateLimit": 1,
+          "ThrottlingBurstLimit": 2
+        },
+        "RouteSettings": {
+          "POST /chat": {
+            "ThrottlingRateLimit": 2,
+            "ThrottlingBurstLimit": 4
+          }
+        }
+      },
+      "Condition": "IsLive"
+    },
+    "Access": {
+      "Type": "AWS::CloudFront::OriginAccessControl",
+      "Properties": {
+        "OriginAccessControlConfig": {
+          "Name": {
+            "Fn::Sub": "${AWS::StackName}-oac"
+          },
+          "OriginAccessControlOriginType": "s3",
+          "SigningBehavior": "always",
+          "SigningProtocol": "sigv4"
+        }
+      }
+    },
+    "Headers": {
+      "Type": "AWS::CloudFront::ResponseHeadersPolicy",
+      "Properties": {
+        "ResponseHeadersPolicyConfig": {
+          "Name": {
+            "Fn::Sub": "${AWS::StackName}-headers"
+          },
+          "SecurityHeadersConfig": {
+            "ContentSecurityPolicy": {
+              "Override": true,
+              "ContentSecurityPolicy": {
+                "Fn::Sub": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://${Api}.execute-api.ap-southeast-2.amazonaws.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+              }
+            },
+            "ContentTypeOptions": {
+              "Override": true
+            },
+            "FrameOptions": {
+              "FrameOption": "DENY",
+              "Override": true
+            },
+            "ReferrerPolicy": {
+              "ReferrerPolicy": "no-referrer",
+              "Override": true
+            },
+            "StrictTransportSecurity": {
+              "AccessControlMaxAgeSec": 31536000,
+              "Override": true,
+              "IncludeSubdomains": false,
+              "Preload": false
+            }
+          },
+          "CustomHeadersConfig": {
+            "Items": [
+              {
+                "Header": "Permissions-Policy",
+                "Value": "camera=(), microphone=(), geolocation=(), payment=()",
+                "Override": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "Website": {
+      "Type": "AWS::CloudFront::Distribution",
+      "Properties": {
+        "DistributionConfig": {
+          "Enabled": {
+            "Fn::If": [
+              "IsLive",
+              true,
+              false
+            ]
+          },
+          "Comment": {
+            "Fn::Sub": "${AWS::StackName}-site"
+          },
+          "PriceClass": "PriceClass_200",
+          "IPV6Enabled": true,
+          "HttpVersion": "http2",
+          "DefaultRootObject": "index.html",
+          "ViewerCertificate": {
+            "CloudFrontDefaultCertificate": true
+          },
+          "Origins": [
+            {
+              "Id": "PrivateSite",
+              "DomainName": {
+                "Fn::Sub": "${SiteBucket}.s3.ap-southeast-2.amazonaws.com"
+              },
+              "OriginPath": "/site",
+              "OriginAccessControlId": {
+                "Fn::GetAtt": [
+                  "Access",
+                  "Id"
+                ]
+              },
+              "S3OriginConfig": {
+                "OriginAccessIdentity": ""
+              }
+            }
+          ],
+          "DefaultCacheBehavior": {
+            "TargetOriginId": "PrivateSite",
+            "ViewerProtocolPolicy": "redirect-to-https",
+            "AllowedMethods": [
+              "GET",
+              "HEAD"
+            ],
+            "CachedMethods": [
+              "GET",
+              "HEAD"
+            ],
+            "Compress": true,
+            "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+            "ResponseHeadersPolicyId": {
+              "Ref": "Headers"
+            }
+          }
+        }
+      }
+    },
+    "SiteRead": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Properties": {
+        "Bucket": {
+          "Ref": "SiteBucket"
+        },
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SingleDistributionSiteRead",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "cloudfront.amazonaws.com"
+              },
+              "Action": "s3:GetObject",
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${SiteBucket}/site/*"
+              },
+              "Condition": {
+                "StringEquals": {
+                  "AWS:SourceArn": {
+                    "Fn::Sub": "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Website}"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "TLSOnly",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:*",
+              "Resource": [
+                {
+                  "Fn::Sub": "arn:aws:s3:::${SiteBucket}"
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${SiteBucket}/*"
+                }
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": "false",
+                  "aws:PrincipalIsAWSService": "false"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "SiteDomain": {
+      "Value": {
+        "Fn::GetAtt": [
+          "Website",
+          "DomainName"
+        ]
+      }
+    },
+    "ApiOrigin": {
+      "Value": {
+        "Fn::Sub": "https://${Api}.execute-api.ap-southeast-2.amazonaws.com"
+      }
+    },
+    "Status": {
+      "Value": {
+        "Ref": "Mode"
+      }
+    }
+  }
+}

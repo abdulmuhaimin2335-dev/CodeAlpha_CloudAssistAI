@@ -1,0 +1,40 @@
+{
+  "version": "v3",
+  "selected": "resolved",
+  "reliability": [
+    0.5,
+    0.8235294117647058,
+    0.8043478260869565,
+    0.8734177215189873,
+    0.9090909090909091
+  ],
+  "runtime": {
+    "cloudassist/__init__.py": "3db00b20c48157723ca6f587498912eabe90fe7abd0c505a06e4ec94412d871e",
+    "cloudassist/assistant.py": "9f61952417da0e42bea842ada7f9cc1a3c1219c9eb31746fe104f704a00fd69b",
+    "cloudassist/boundaries.py": "3420f5d62d53cf7146cf68f0ac79d43d509f93c2f984ae8d5d3fffbea7edd54c",
+    "cloudassist/context.py": "fe73cfbf6a2596cd052c2049690198a66d00ad0559b875f7730bbb53f0b922ee",
+    "cloudassist/data/negatives.json": "430728437bab11603ce6ed82cc84ed6aa4452897ae8a36065ee6f9fd2fc03778",
+    "cloudassist/data/policies.json": "4ac948abbeff853a2793b5c753feb540d0ce697f57af515fc4ac9e7604246495",
+    "cloudassist/data/responses.json": "6487b906b365cb3a95ddb0901b4e8d256a9c6ddfa1e51c4b903d2936016876fb",
+    "cloudassist/data/settings.json": "bc21dcb0d90e070c61ff0ef38a5e75ee53750482ffe606ed97e4ce67298af0a8",
+    "cloudassist/data/training.json": "fb537c2ccd506489ff35ac6b9aa9a6546111b416f653e65a22180d606f376d90",
+    "cloudassist/evidence.py": "3c4866ba7ba7e67ac8139b4656fd2435a6dc0f77a28ee235d1fda5cac9780bc5",
+    "cloudassist/language.py": "21d316a604490edb7ba767a1f1ae304300b34e3c88fc6d25423ed42f1057966a",
+    "cloudassist/model.py": "5604d03dd31efb80e8f864ead445342f0895e099fd3cde234e7565dde593e75d"
+  },
+  "protocol": {
+    "evaluation/evaluate.py": "e52ae1efe06109403b178289abbe80094cee65b99c53568610b445fa1465dd10",
+    "evaluation/datasets.py": "3ae124ad6e964cec0dcfe79fdc55bd86dd5762bd959547e7361b39ee33a562f0",
+    "evaluation/metrics.py": "4a927b9b2c8734d766fb676f6cc9a4b536bdaeeb5d67959d0f561a5c58969b93",
+    "evaluation/tune.py": "f3a4b41de84f84c68f93db5c68445c089f64871022f3581d440c2d92c16f461c",
+    "evaluation/candidates.py": "67d2b47b4a3b9d8a9707dcd6aa98aa107f73c1d59813279f05955da13ff0041f",
+    "evaluation/bench.py": "110443b07e88b36d8ebee5091fda229600e63ed40e07825b07fc8105b94da4d0",
+    "evaluation/groups.json": "99b64497ce7bf2eb4f4221640b28d1af0908092e0b015beab1a716f38621b3b0",
+    "evaluation/v3_study_inputs.json": "3a826b94d3431d72f3ba46b6387d57657a104272baac776820efcef3bbd20336",
+    "evaluation/results/v3_study.json": "296a5411cb080d4a962b6b151779931ba570d51ad73fe50d692fde8113c0495c",
+    "evaluation/held_out.json": "00281ea27edf7d98097d91624de5d9b4b6d0403db3e9c4dfe4a81f4dccb11f47",
+    "evaluation/fresh.json": "81cd0836bb5283ac81adcbf18e06f6b4a2e89bb99f63069864f17623b4a8a57d",
+    "evaluation/additional_dev.json": "6cbe96f5e5c5232f29ad95a048311f9879407d990d0f6e0305b0f2a3e99c7bf9",
+    "evaluation/development.json": "31b0f85dca8269648552a5cf351cc19f77038ea0bde323fa185c3a59c97052ec"
+  }
+}

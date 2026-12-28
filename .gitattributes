@@ -1,0 +1,9 @@
+# Keep the frozen study and Lambda ZIP inputs byte-identical on Windows and Unix.
+* text=auto eol=lf
+backend/** -text diff whitespace=cr-at-eol
+cloudassist/** -text diff whitespace=cr-at-eol
+evaluation/** -text diff whitespace=cr-at-eol
+archive/** -text diff whitespace=cr-at-eol
+*.png binary
+*.pdf binary
+*.woff2 binary

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500">
+ <ellipse cx="277" cy="442" rx="159" ry="13" fill="#412819" opacity=".1"/>
+ <g transform="rotate(8 280 260)" stroke="#48291d" stroke-width="3" stroke-linejoin="round">
+  <path d="M107 255Q157 54 263 52T451 259" stroke-width="27" fill="none"/>
+  <path d="M107 255Q157 54 263 52T451 259" stroke-width="20" stroke="#754032" fill="none"/>
+  <path d="M107 255Q157 54 263 52T451 259" stroke-width="2" stroke="#f8d1a2" stroke-dasharray="5 6" fill="none"/>
+  <path fill="#b45738" d="M95 227q156 17 362-3-8 188-186 191Q110 414 95 227Z"/>
+  <path fill="#e48a62" d="M90 212q156 17 361-3-17 174-186 184Q100 391 90 212Z"/>
+  <path d="M98 223q160 14 346-3M109 254q158 17 322-3" fill="none" stroke-dasharray="5 5" stroke-width="2"/>
+  <path d="M98 239q160 14 346-3" fill="none" stroke-width="6"/>
+  <path d="M380 241h14v40h-14z" fill="#f5cd78"/>
+  <path d="M218 288h95v42h-95z" fill="#fff3d7"/>
+  <text x="265" y="315" font-family="Arial,sans-serif" font-weight="bold" font-size="22" text-anchor="middle" fill="#48291d" stroke="none">foldwell</text>
+ </g>
+</svg>

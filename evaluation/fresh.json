@@ -1,0 +1,207 @@
+{
+  "greeting": [
+    "A very good morning to you",
+    "Good evening, how are things?",
+    "Hello from Hyderabad!",
+    "Heya, just checking in",
+    "Hi, good to meet you too"
+  ],
+  "thanks": [
+    "You've cleared my doubts, thank you",
+    "Grateful for your help, thanks",
+    "Thank u for the quick reply",
+    "Thanks, I can manage now",
+    "That's really helpful, cheers"
+  ],
+  "track_order": [
+    "Where will I find the traking reference for this purchase?",
+    "Is there a way of seeing my parcel's location on a map?",
+    "Can I follow the courier once you hand it over?",
+    "I bought a bag last night, what's happening with it?",
+    "Any clue where the shipment is at the moment?"
+  ],
+  "change_order": [
+    "Need to change my delvery address urgently",
+    "I selected the smaller one at checkout by mistake, can that be changed?",
+    "Can I switch the colour while the order is still being packed?",
+    "Any chance of adding a pouch to my existing order?",
+    "I forgot a digit in the contact number when I placed my order"
+  ],
+  "cancel_order": [
+    "Please cancel only the second bag in my order",
+    "Is there a point when it's too late to cancel a purchase?",
+    "Can you stop my parcel from being sent? I bought it twice",
+    "Please help me undo the order I submitted this morning",
+    "I just want the pending order cancelled, can you do it?"
+  ],
+  "missing_confirmation": [
+    "Bought a tote this morning. Shouldn't I have a receipt by now?",
+    "I closed the tab before noting my order number and no email came",
+    "There's no order ID in my mail after I paid",
+    "Can you check why an acknowledgement didn't come after ordering?",
+    "Still expecting a confirmation message from checkout"
+  ],
+  "delivery_time": [
+    "Does a normal shipment take more than a week?",
+    "Shopping for a birthday. How quickly can it get here?",
+    "Roughly when could I expect delivery to my flat?",
+    "What's the usual gap between sending the bag and getting it?",
+    "What sort of transit time am I looking at for a tote?"
+  ],
+  "shipping_cost": [
+    "Do your prices already cover shipping?",
+    "Is there a seperate charge to deliver a backpack?",
+    "Does postage cost the same for a single tote?",
+    "What will getting this shipped set me back?",
+    "Would I qualify for complimentary delivery if I spend ₹1,700?"
+  ],
+  "shipping_regions": [
+    "Can you get an order to a hotel in Kochi?",
+    "Is internationl dispatch offered on these backpacks?",
+    "Are there pincodes you won't deliver to?",
+    "Does delivery cover the north east as well?",
+    "Can someone in Canada place an order for delivery there?"
+  ],
+  "delayed_delivery": [
+    "It's three days past the ETA and the courier hasn't come",
+    "Why hasn't my parcel moved since it was dispached last Monday?",
+    "My bag hasn't turned up and the delivery window ended yesterday",
+    "My delivery date keeps slipping, how can I follow up?",
+    "What should I do about an order that's taking ages to arrive?"
+  ],
+  "missing_parcel": [
+    "I was here all day and now the parcel shows as delivred",
+    "I got a delivered text while away but there's no sign of a package",
+    "Delivery status says handed to customer. It wasn't me",
+    "The courier says a stranger accepted my bag",
+    "Someone signed my name on delivery but I haven't had the bag"
+  ],
+  "return_eligibility": [
+    "Can a backpack used on one trip still be returned?",
+    "I took it out of the packaging but never used it, will you accept a return?",
+    "How strict is the retrun deadline?",
+    "Do I have a fortnight or a month to give this bag back?",
+    "Can I return it just because I don't like the fit?"
+  ],
+  "start_return": [
+    "What do I put in the post to send my tote back?",
+    "How can I get a label printed for my return?",
+    "Can I book a collection to return my backpack?",
+    "Do I have to email you first to send my order back?",
+    "I need to open a retrun on one of the bags"
+  ],
+  "exchange": [
+    "I'd like to return this and get another size in its place",
+    "Do you allow a swap if a bag doesn't suit me?",
+    "This bag's too big, could I get the smaller version instead?",
+    "Is there any way to switch colours after delivery?",
+    "I ordered navy, got navy, now I'd prefer red. Can I swap?"
+  ],
+  "refund_time": [
+    "Waiting for the payment to be reversed after a return",
+    "Will my money be credited within a week of your approval?",
+    "I sent back a bag and I'm waiting for the money. How long is normal?",
+    "My refnd still hasn't landed. Who should I check with?",
+    "What's the usual wait to get paid back for a returned purchase?"
+  ],
+  "damaged_item": [
+    "There's a stain on the bag I just received",
+    "The clasp on my new bag doesn't work properly",
+    "My order arrived damagd, can somebody help?",
+    "You sent the small one even though I ordered large",
+    "Bag came today with a seam already split"
+  ],
+  "payment_methods": [
+    "Do you allow COD on backpacks too?",
+    "Is it cards only or do you take UPI as well?",
+    "Can I settle up in cash with the driver?",
+    "How do I pay if I don't have a credit card?",
+    "Do you take paymnt when the courier comes?"
+  ],
+  "payment_failed": [
+    "UPI paymnt failed twice today, any suggestions?",
+    "Checkout won't let me pay with my debit card",
+    "The amount was debited but your screen says unsuccessful",
+    "Can't complete checkout, it hangs at the payment stage",
+    "My UPI request keeps getting rejected, how do I finish ordering?"
+  ],
+  "availability": [
+    "How do I see what's left in the shop?",
+    "Will the blue version be back on sale soon? It's sold out",
+    "When do you expect the next batch of totes to arrive?",
+    "Is the travel bag available in any other shades right now?",
+    "I need two of the black bags. Do you have enough stock?"
+  ],
+  "business_hours": [
+    "When does your staff start work each day?",
+    "What are the usual hours for answering customer emails?",
+    "Is the team open for enquiries on weekends?",
+    "How late can I call the support desk?",
+    "Can I get hold of a person on a Sunday morning?"
+  ],
+  "contact": [
+    "Is there a way to ring your office about an issue?",
+    "Can I have the address for emailing customer care?",
+    "I want to email a question, where should I send it?",
+    "Do you list a contact number for help with a bag?",
+    "How do I reach out to Foldwell directly?"
+  ],
+  "human_help": [
+    "I'm fed up with automated replies, can I speak to staff?",
+    "Can I speak to somebody who isn't a chatbot?",
+    "Could somebody real pick this up please?",
+    "Can you put a human on the line?",
+    "Would you transfer me to a support person now?"
+  ],
+  "ambiguous": [
+    "What if I'm outside the window?",
+    "My order isn't right",
+    "I need to talk about yesterday",
+    "The last one please",
+    "Can I exchange mine or should I wait for a refund?",
+    "I ordered and now I'm confused",
+    "How much is the delivery and when would it get here?",
+    "Where do I check that again?",
+    "Do you accept UPI and how do I cancel an order?",
+    "Is it too late now?",
+    "Can I get an update?",
+    "I want to know about my payment",
+    "What does that mean for my purchase?",
+    "Can you do this today?",
+    "How long do returns take and can I pay in cash?"
+  ],
+  "unrelated": [
+    "My phone charger arrived broken from another website",
+    "Can I return a library book on Saturday?",
+    "Do you know the exchange rate for euros?",
+    "Do you know what time the post office closes?",
+    "How do I get a refund for a delayed flight?",
+    "Can you write an email to my boss about a delay?",
+    "Is the cricket match delayed because of rain?",
+    "Where can I buy shares of a company?",
+    "Can I change the name on my airline booking?",
+    "My grocery order hasn't reached me yet",
+    "Why is the bus running late today?",
+    "Please change the address on my voter ID",
+    "How do I return a value in Java?",
+    "Can I pay my electricity bill with UPI?",
+    "Can I get the tracking number for my driving licence?"
+  ],
+  "unsupported": [
+    "Can I have the tracking messages sent via WhatsApp?",
+    "How do I change my account password?",
+    "Can you remove my email from your newsletter?",
+    "Do I need an account to buy your bags?",
+    "How do I redeem the points from my last order?",
+    "Can I get notified by SMS when the parcel is near?",
+    "Can the bags be monogrammed before you ship them?",
+    "Can I pay part of the bill now and the rest in instalments?",
+    "What's your policy on using my email for marketing?",
+    "Does the main pocket have room for my computer?",
+    "Is it safe to put your totes in a washing machine?",
+    "Can I pre-order something that hasn't launched?",
+    "Can you ship in a plain box without your logo?",
+    "Where do I enter my voucher code at checkout?",
+    "Do you have a store where I can try these on?"
+  ]
+}

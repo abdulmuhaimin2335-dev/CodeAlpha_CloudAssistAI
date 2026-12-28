@@ -1,0 +1,9 @@
+{
+  "floor": 0.28,
+  "gap": 0.01,
+  "bigram": 0.2,
+  "spelling": true,
+  "coverage": 0.5,
+  "centroid": 0.35,
+  "character": 0.3
+}

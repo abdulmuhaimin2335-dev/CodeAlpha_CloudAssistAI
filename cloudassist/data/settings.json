@@ -1,0 +1,15 @@
+{
+  "floor": 0.24,
+  "gap": 0.08,
+  "bigram": 0.2,
+  "spelling": true,
+  "coverage": 0.5,
+  "centroid": 0.35,
+  "character": 0.3,
+  "context": false,
+  "scope": false,
+  "negative": 0,
+  "evidence": 0.48,
+  "require_goal": true,
+  "resolve": true
+}

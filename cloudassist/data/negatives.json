@@ -1,0 +1,58 @@
+{
+  "ambiguous": [
+    "It isn't working for me",
+    "Could I do it another way",
+    "What do you need from me now",
+    "Will that work tomorrow",
+    "I have an order question",
+    "There's a problem with this",
+    "How much longer",
+    "Does that apply in my case",
+    "That seems too much",
+    "Need some advice about this bag",
+    "Why won't it go through",
+    "What are my options then"
+  ],
+  "multi": [
+    "How soon will it arrive and which payments do you take",
+    "I need a tracking number and a return form",
+    "Is the green bag available and how much is delivery",
+    "I have an address change and need to know when support opens",
+    "Can I cancel my order or exchange my bag",
+    "How long before I get my refund and do you ship outside India",
+    "I want a manager and need the return deadline",
+    "What is your number and is UPI accepted",
+    "Where do you deliver and how late are you open",
+    "Please check stock then explain the refund timeline",
+    "What does shipping cost and how many days will it take",
+    "I have two issues, failed payment and a broken strap"
+  ],
+  "unrelated": [
+    "Book me a cab to the station",
+    "My internet connection keeps dropping",
+    "How can I return a rented car",
+    "Is the share price going up",
+    "Where's my restaurant order",
+    "Send my passport to another country",
+    "Change my email on social media",
+    "When will the railway refund the fare",
+    "What is the weather going to be like here",
+    "Can you track the delivery of a credit card from my bank",
+    "I need help with my phone bill",
+    "Are the local banks open this afternoon"
+  ],
+  "unsupported": [
+    "Can you customise a bag for our club",
+    "What is the weight of a backpack",
+    "Can you offer a volume discount",
+    "Is there a separate warranty on zips",
+    "How can I join your mailing list",
+    "Can I change my site username",
+    "Do you have a loyalty scheme for regular customers",
+    "I need a VAT invoice for my employer",
+    "Can I pay in three parts",
+    "How do I dry a wet backpack",
+    "Do you have a retail outlet nearby",
+    "Which materials do you use"
+  ]
+}

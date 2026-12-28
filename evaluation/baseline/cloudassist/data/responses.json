@@ -1,0 +1,28 @@
+{
+  "answers": {
+    "greeting": "Hello! I’m Foldwell’s automated assistant. I can explain orders, delivery, returns and payments. What would you like to know?",
+    "thanks": "You’re welcome! I’m here if you have another Foldwell question.",
+    "track_order": "I can’t see individual orders. Check your dispatch email for a courier tracking link. If it’s missing, the contact details are {contact}. Please keep order numbers out of this chat.",
+    "change_order": "I can’t edit an order. Ask support about changes as soon as possible, ideally before dispatch. Changes aren’t guaranteed. Contact: {contact}.",
+    "cancel_order": "I can’t cancel orders here. Ask support promptly whether cancellation is still possible. Contact: {contact}. If your parcel has arrived, I can explain returns.",
+    "missing_confirmation": "Check your inbox, spam folder and the email address used at checkout. I can’t confirm a purchase or resend receipts. If you’re unsure, check with support before ordering again. Contact: {contact}.",
+    "delivery_time": "Standard delivery in {country} is estimated at {delivery} business days after dispatch. I can’t see the arrival date for an individual order.",
+    "shipping_cost": "Standard shipping in {country} costs {fee} for orders below {minimum}. Shipping is free from {minimum} onward.",
+    "shipping_regions": "Foldwell ships within {country} only. I can’t verify service for a specific PIN code or address here.",
+    "delayed_delivery": "Standard delivery takes about {delivery} business days after dispatch. If that window has passed or tracking has stalled, check the courier’s latest update and contact support. Contact: {contact}.",
+    "missing_parcel": "If tracking shows delivered but you can’t find the parcel, check safe places and ask anyone who may have accepted it. Then contact the courier and support. Contact: {contact}.",
+    "return_eligibility": "Unused bags can be returned within {returns} days of delivery. I can’t verify the condition of a particular bag or approve exceptions here.",
+    "start_return": "To request a return, contact support within {returns} days of delivery. Keep the bag unused and wait for instructions before sending it back. Contact: {contact}. I can’t create a return label or arrange pickup here.",
+    "exchange": "I can’t arrange a direct exchange. Ask support about your options before sending a bag back. Unused bags have a {returns}-day return window from delivery. Contact: {contact}.",
+    "refund_time": "Allow {refund} business days after refund approval. I can’t check a transaction. If that window has passed, contact support at {contact}.",
+    "damaged_item": "For damage or an incorrect item, keep the bag and packaging and contact support for instructions. Contact: {contact}. I can’t approve a replacement here.",
+    "payment_methods": "Foldwell accepts {payments} in {currency}. Cash on delivery isn’t available. Never share card numbers, PINs or one-time codes here.",
+    "payment_failed": "Check the transaction in your bank or payment app before trying again. If it’s pending or you were charged, avoid a second payment and contact your provider. I can’t verify charges or see bank details.",
+    "availability": "Check the product’s size and colour options for availability or ask support about restocking. I don’t have live inventory or restock dates. Contact: {contact}.",
+    "business_hours": "Foldwell’s support hours are {days}, {hours}. This demo assistant can explain policies outside those hours.",
+    "contact": "Foldwell’s demo contact is {contact}. Support hours are {days}, {hours}. No live phone line is connected here.",
+    "human_help": "This demo can’t connect to an agent or open a ticket. The fictional support channel is {contact}, available {days}, {hours}. Please don’t share personal details here."
+  },
+  "fallback": "I’m not sure I can answer that. Try one Foldwell question about orders, shipping, returns, payments or support. Please leave out personal details.",
+  "clarify": "I’m not sure which topic you mean. Could you ask about one thing at a time, such as delivery time or starting a return?"
+}
